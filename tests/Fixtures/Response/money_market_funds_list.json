@@ -1,0 +1,41 @@
+{
+    "data": [
+        {
+            "symbol": "0P0000UF7A",
+            "name": "BlackRock Institutional Cash Series US Dollar Liquidity Premier Acc",
+            "currency": "USD",
+            "share_class": "Premier Acc",
+            "fund_family": "",
+            "fund_type": "Low Volatility NAV",
+            "regulatory_structure": "UCITS",
+            "domicile": "IE",
+            "issuing_company": "BlackRock Asset Management Ireland Limited"
+        },
+        {
+            "symbol": "0P0001H5EQ",
+            "name": "BlackRock Institutional Cash Series US Dollar Liquidity Core T0 Acc",
+            "currency": "USD",
+            "share_class": "Core Acc T0",
+            "fund_family": "",
+            "fund_type": "Low Volatility NAV",
+            "regulatory_structure": "UCITS",
+            "domicile": "IE",
+            "issuing_company": "BlackRock Asset Management Ireland Limited"
+        },
+        {
+            "symbol": "0P0001HHB5",
+            "name": "BlackRock Institutional Cash Series US Dollar Liquidity Heritage T0 Acc",
+            "currency": "USD",
+            "share_class": "Heritage Acc T0",
+            "fund_family": "",
+            "fund_type": "Low Volatility NAV",
+            "regulatory_structure": "",
+            "domicile": "",
+            "issuing_company": ""
+        }
+    ],
+    "count": 168,
+    "page": 1,
+    "page_size": 3,
+    "status": "ok"
+}

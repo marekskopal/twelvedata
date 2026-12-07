@@ -43,6 +43,7 @@ This is a PHP 8.3+ library providing a typed client for the [Twelve Data](https:
 - `$analysis` — earnings estimates, analyst ratings, price targets
 - `$regulatory` — SEC filings, insider transactions
 - `$advanced` — API usage tracking
+- `$moneyMarketFunds` — money market funds
 
 ### HTTP Layer
 

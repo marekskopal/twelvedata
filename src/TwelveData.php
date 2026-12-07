@@ -13,6 +13,7 @@ use MarekSkopal\TwelveData\Api\CoreData;
 use MarekSkopal\TwelveData\Api\Currencies;
 use MarekSkopal\TwelveData\Api\Etfs;
 use MarekSkopal\TwelveData\Api\Fundamentals;
+use MarekSkopal\TwelveData\Api\MoneyMarketFunds;
 use MarekSkopal\TwelveData\Api\MutualFunds;
 use MarekSkopal\TwelveData\Api\RealTimePrice;
 use MarekSkopal\TwelveData\Api\ReferenceData;
@@ -49,6 +50,8 @@ readonly class TwelveData
 
     public MutualFunds $mutualFunds;
 
+    public MoneyMarketFunds $moneyMarketFunds;
+
     public function __construct(Config $config)
     {
         $this->config = $config;
@@ -64,6 +67,7 @@ readonly class TwelveData
         $this->advanced = new Advanced($this->client);
         $this->etfs = new Etfs($this->client);
         $this->mutualFunds = new MutualFunds($this->client);
+        $this->moneyMarketFunds = new MoneyMarketFunds($this->client);
     }
 
     public function getCoreData(): CoreData
@@ -114,6 +118,11 @@ readonly class TwelveData
     public function getMutualFunds(): MutualFunds
     {
         return $this->mutualFunds;
+    }
+
+    public function getMoneyMarketFunds(): MoneyMarketFunds
+    {
+        return $this->moneyMarketFunds;
     }
 
     /** @param array<string, BatchableRequest<object>> $requests */

@@ -188,6 +188,10 @@ You can also use any other WebSocket library by implementing `WebSocketClientInt
 * MFs Families      ✅
 * MFs Types         ✅
 
+### Money Market Funds
+
+* MMFs Directory    ✅
+
 ### Technical Indicators
 #### Overlap studies
 * Bollinger bands                           ✅
