@@ -1771,7 +1771,7 @@ readonly class OverlapStudies extends TwelveDataApi
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
         return new BatchableRequest(
-            path: '/sar',
+            path: '/sarext',
             queryParams: [
                 'symbol' => $symbol,
                 'interval' => $interval->value,
