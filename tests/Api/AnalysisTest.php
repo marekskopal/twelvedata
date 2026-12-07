@@ -141,11 +141,13 @@ final class AnalysisTest extends TestCase
 
     public function testAnalystRatingsUsEquities(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('analyst_ratings_us_equities.json'));
+        $client = ClientFixture::createWithResponse('analyst_ratings_us_equities.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             AnalystRatingsUsEquities::class,
             $analysis->analystRatingsUsEquities('AAPL'),
         );
+        self::assertSame('/analyst_ratings/us_equities', $client->getLastPath());
     }
 }

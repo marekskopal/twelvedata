@@ -338,7 +338,7 @@ readonly class Analysis extends TwelveDataApi
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
         return new BatchableRequest(
-            path: '/analyst_ratings/light',
+            path: '/analyst_ratings/us_equities',
             queryParams: [
                 'symbol' => $symbol,
                 'figi' => $figi,
