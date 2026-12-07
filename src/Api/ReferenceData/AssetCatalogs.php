@@ -165,9 +165,12 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $delimiter = null,
         ?bool $showPlan = null,
         ?bool $includeDelisted = null,
+        ?string $cik = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): BatchableRequest {
         return new BatchableRequest(
-            path: '/etf',
+            path: '/etfs',
             queryParams: [
                 'symbol' => $symbol,
                 'figi' => $figi,
@@ -180,6 +183,9 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'delimiter' => $delimiter,
                 'show_plan' => QueryParamsUtils::booleanAsString($showPlan),
                 'include_delisted' => QueryParamsUtils::booleanAsString($includeDelisted),
+                'cik' => $cik,
+                'page' => $page,
+                'outputsize' => $outputsize,
             ],
             responseFactory: Etfs::fromJson(...),
         );
@@ -197,6 +203,9 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $delimiter = null,
         ?bool $showPlan = null,
         ?bool $includeDelisted = null,
+        ?string $cik = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): Etfs {
         return $this->etfsRequest(
             $symbol,
@@ -210,6 +219,9 @@ readonly class AssetCatalogs extends TwelveDataApi
             $delimiter,
             $showPlan,
             $includeDelisted,
+            $cik,
+            $page,
+            $outputsize,
         )->execute($this->client);
     }
 

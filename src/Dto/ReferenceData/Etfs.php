@@ -8,13 +8,14 @@ namespace MarekSkopal\TwelveData\Dto\ReferenceData;
  * @phpstan-import-type EtfsDataType from EtfsData
  * @phpstan-type EtfsType array{
  *     data: list<EtfsDataType>,
+ *     count?: int,
  *     status: string,
  * }
  */
 readonly class Etfs
 {
     /** @param list<EtfsData> $data */
-    public function __construct(public array $data, public string $status,)
+    public function __construct(public array $data, public string $status, public ?int $count = null)
     {
     }
 
@@ -32,6 +33,7 @@ readonly class Etfs
         return new self(
             data: array_map(fn (array $item): EtfsData => EtfsData::fromArray($item), $data['data']),
             status: $data['status'],
+            count: $data['count'] ?? null,
         );
     }
 }

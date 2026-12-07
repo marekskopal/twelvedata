@@ -1,0 +1,54 @@
+{
+    "data": [
+        {
+            "symbol": "QQQ",
+            "name": "Invesco QQQ Trust, Series 1 CEDEAR",
+            "currency": "ARS",
+            "exchange": "BCBA",
+            "mic_code": "XBUE",
+            "country": "Argentina",
+            "figi_code": "BBG014LSN2R6",
+            "cfi_code": "ESVTFR",
+            "isin": "request_access_via_add_ons",
+            "cusip": "request_access_via_add_ons"
+        },
+        {
+            "symbol": "QQQ",
+            "name": "Invesco QQQ Trust, Series 1",
+            "currency": "USD",
+            "exchange": "NASDAQ",
+            "mic_code": "XNMS",
+            "country": "United States",
+            "figi_code": "BBG000BSWN45",
+            "cfi_code": "CECGEU",
+            "isin": "request_access_via_add_ons",
+            "cusip": "request_access_via_add_ons"
+        },
+        {
+            "symbol": "QQQ",
+            "name": "Invesco QQQ Trust, Series 1",
+            "currency": "USD",
+            "exchange": "IEX",
+            "mic_code": "IEXG",
+            "country": "",
+            "figi_code": "BBG00DJDXQM4",
+            "cfi_code": "CEOIEU",
+            "isin": "request_access_via_add_ons",
+            "cusip": "request_access_via_add_ons"
+        },
+        {
+            "symbol": "QQQ",
+            "name": "Invesco QQQ Trust, Series 1",
+            "currency": "MXN",
+            "exchange": "BMV",
+            "mic_code": "XMEX",
+            "country": "Mexico",
+            "figi_code": "BBG000CPPFZ1",
+            "cfi_code": "CECILU",
+            "isin": "request_access_via_add_ons",
+            "cusip": "request_access_via_add_ons"
+        }
+    ],
+    "count": 4,
+    "status": "ok"
+}

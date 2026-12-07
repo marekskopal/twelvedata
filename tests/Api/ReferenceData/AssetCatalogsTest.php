@@ -111,12 +111,17 @@ final class AssetCatalogsTest extends TestCase
 
     public function testEtfs(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('etfs.json');
+        $referenceData = new AssetCatalogs($client);
 
-        self::assertInstanceOf(
-            Etfs::class,
-            $referenceData->etfs('QQQ'),
-        );
+        $etfs = $referenceData->etfs('QQQ', cik: '0001067839', page: 1, outputsize: 50);
+
+        self::assertCount(4, $etfs->data);
+        self::assertSame(4, $etfs->count);
+        self::assertSame('/etfs', $client->getLastPath());
+        self::assertSame('0001067839', $client->getLastQueryParams()['cik']);
+        self::assertSame(1, $client->getLastQueryParams()['page']);
+        self::assertSame(50, $client->getLastQueryParams()['outputsize']);
     }
 
     public function testFunds(): void
