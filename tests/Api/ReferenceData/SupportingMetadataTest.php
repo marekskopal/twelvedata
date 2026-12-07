@@ -11,6 +11,7 @@ use MarekSkopal\TwelveData\Config\Config;
 use MarekSkopal\TwelveData\Dto\ReferenceData\Countries;
 use MarekSkopal\TwelveData\Dto\ReferenceData\CountriesData;
 use MarekSkopal\TwelveData\Dto\ReferenceData\InstrumentType;
+use MarekSkopal\TwelveData\Dto\ReferenceData\Intervals;
 use MarekSkopal\TwelveData\Dto\ReferenceData\TechnicalIndicators;
 use MarekSkopal\TwelveData\Dto\ReferenceData\TechnicalIndicatorsOutputValue;
 use MarekSkopal\TwelveData\Dto\ReferenceData\TechnicalIndicatorsParameter;
@@ -30,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(Countries::class)]
 #[UsesClass(CountriesData::class)]
 #[UsesClass(InstrumentType::class)]
+#[UsesClass(Intervals::class)]
 #[UsesClass(TechnicalIndicators::class)]
 #[UsesClass(TechnicalIndicatorsOutputValue::class)]
 #[UsesClass(TechnicalIndicatorsParameter::class)]
@@ -55,6 +57,17 @@ final class SupportingMetadataTest extends TestCase
             InstrumentType::class,
             $referenceData->instrumentType(),
         );
+    }
+
+    public function testIntervals(): void
+    {
+        $client = ClientFixture::createWithResponse('intervals.json');
+        $referenceData = new SupportingMetadata($client);
+
+        $intervals = $referenceData->intervals();
+
+        self::assertContains('1day', $intervals->data);
+        self::assertSame('/intervals', $client->getLastPath());
     }
 
     public function testTechnicalIndicators(): void

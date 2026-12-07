@@ -133,6 +133,7 @@ You can also use any other WebSocket library by implementing `WebSocketClientInt
 * Instrument Type                ✅
 * Countries                      ✅
 * Technical Indicators           ✅
+* Intervals List                 ✅
 
 ### Fundamentals
 

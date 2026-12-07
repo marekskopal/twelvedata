@@ -8,6 +8,7 @@ use MarekSkopal\TwelveData\Api\BatchableRequest;
 use MarekSkopal\TwelveData\Api\TwelveDataApi;
 use MarekSkopal\TwelveData\Dto\ReferenceData\Countries;
 use MarekSkopal\TwelveData\Dto\ReferenceData\InstrumentType;
+use MarekSkopal\TwelveData\Dto\ReferenceData\Intervals;
 use MarekSkopal\TwelveData\Dto\ReferenceData\TechnicalIndicators;
 
 readonly class SupportingMetadata extends TwelveDataApi
@@ -55,5 +56,20 @@ readonly class SupportingMetadata extends TwelveDataApi
     public function technicalIndicators(): TechnicalIndicators
     {
         return $this->technicalIndicatorsRequest()->execute($this->client);
+    }
+
+    /** @return BatchableRequest<Intervals> */
+    public function intervalsRequest(): BatchableRequest
+    {
+        return new BatchableRequest(
+            path: '/intervals',
+            queryParams: [],
+            responseFactory: Intervals::fromJson(...),
+        );
+    }
+
+    public function intervals(): Intervals
+    {
+        return $this->intervalsRequest()->execute($this->client);
     }
 }
