@@ -391,19 +391,20 @@ readonly class MutualFunds extends TwelveDataApi
     }
 
     /** @return BatchableRequest<MutualFundTypeList> */
-    public function typeListRequest(?string $country = null): BatchableRequest
+    public function typeListRequest(?string $country = null, ?string $fundType = null,): BatchableRequest
     {
         return new BatchableRequest(
             path: '/mutual_funds/type',
             queryParams: [
                 'country' => $country,
+                'fund_type' => $fundType,
             ],
             responseFactory: MutualFundTypeList::fromJson(...),
         );
     }
 
-    public function typeList(?string $country = null): MutualFundTypeList
+    public function typeList(?string $country = null, ?string $fundType = null,): MutualFundTypeList
     {
-        return $this->typeListRequest($country)->execute($this->client);
+        return $this->typeListRequest($country, $fundType)->execute($this->client);
     }
 }

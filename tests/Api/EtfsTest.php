@@ -134,11 +134,14 @@ final class EtfsTest extends TestCase
 
     public function testTypeList(): void
     {
-        $etfs = new Etfs(ClientFixture::createWithResponse('etfs_type.json'));
+        $client = ClientFixture::createWithResponse('etfs_type.json');
+        $etfs = new Etfs($client);
 
         self::assertInstanceOf(
             EtfTypeList::class,
-            $etfs->typeList(),
+            $etfs->typeList(fundType: 'Large Blend'),
         );
+        self::assertSame('/etfs/type', $client->getLastPath());
+        self::assertSame('Large Blend', $client->getLastQueryParams()['fund_type']);
     }
 }

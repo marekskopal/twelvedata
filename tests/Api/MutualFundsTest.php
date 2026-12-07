@@ -184,11 +184,14 @@ final class MutualFundsTest extends TestCase
 
     public function testTypeList(): void
     {
-        $mutualFunds = new MutualFunds(ClientFixture::createWithResponse('mutual_funds_type.json'));
+        $client = ClientFixture::createWithResponse('mutual_funds_type.json');
+        $mutualFunds = new MutualFunds($client);
 
         self::assertInstanceOf(
             MutualFundTypeList::class,
-            $mutualFunds->typeList(),
+            $mutualFunds->typeList(fundType: 'Large Blend'),
         );
+        self::assertSame('/mutual_funds/type', $client->getLastPath());
+        self::assertSame('Large Blend', $client->getLastQueryParams()['fund_type']);
     }
 }
