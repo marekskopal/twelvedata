@@ -44,6 +44,7 @@ use MarekSkopal\TwelveData\Dto\TechnicalIndicators\MomentumIndicators\Stochastic
 use MarekSkopal\TwelveData\Dto\TechnicalIndicators\MomentumIndicators\UltimateOscillatorEndpoint;
 use MarekSkopal\TwelveData\Dto\TechnicalIndicators\MomentumIndicators\WilliamsPercentR;
 use MarekSkopal\TwelveData\Dto\TechnicalIndicators\TechnicalIndicator;
+use MarekSkopal\TwelveData\Enum\SeriesTypeEnum;
 use MarekSkopal\TwelveData\Tests\Fixtures\Client\ClientFixture;
 use MarekSkopal\TwelveData\Utils\DateUtils;
 use MarekSkopal\TwelveData\Utils\QueryParamsUtils;
@@ -227,34 +228,41 @@ final class MomentumIndicatorsTest extends TestCase
 
     public function testMovingAverageConvergenceDivergence(): void
     {
-        $momentumIndicators = new MomentumIndicators(ClientFixture::createWithResponse('moving_average_convergence_divergence.json'));
+        $client = ClientFixture::createWithResponse('moving_average_convergence_divergence.json');
+        $momentumIndicators = new MomentumIndicators($client);
 
         self::assertInstanceOf(
             MovingAverageConvergenceDivergence::class,
-            $momentumIndicators->movingAverageConvergenceDivergence('AAPL')->values[0],
+            $momentumIndicators->movingAverageConvergenceDivergence('AAPL', seriesType: SeriesTypeEnum::Open)->values[0],
         );
+        self::assertSame('/macd', $client->getLastPath());
+        self::assertSame('open', $client->getLastQueryParams()['series_type']);
     }
 
     public function testMovingAverageConvergenceDivergenceSlope(): void
     {
-        $momentumIndicators = new MomentumIndicators(ClientFixture::createWithResponse('moving_average_convergence_divergence_slope.json'));
+        $client = ClientFixture::createWithResponse('moving_average_convergence_divergence_slope.json');
+        $momentumIndicators = new MomentumIndicators($client);
 
         self::assertInstanceOf(
             MovingAverageConvergenceDivergenceSlope::class,
-            $momentumIndicators->movingAverageConvergenceDivergenceSlope('AAPL')->values[0],
+            $momentumIndicators->movingAverageConvergenceDivergenceSlope('AAPL', seriesType: SeriesTypeEnum::Open)->values[0],
         );
+        self::assertSame('/macd_slope', $client->getLastPath());
+        self::assertSame('open', $client->getLastQueryParams()['series_type']);
     }
 
     public function testMovingAverageConvergenceDivergenceExtension(): void
     {
-        $momentumIndicators = new MomentumIndicators(
-            ClientFixture::createWithResponse('moving_average_convergence_divergence_extension.json'),
-        );
+        $client = ClientFixture::createWithResponse('moving_average_convergence_divergence_extension.json');
+        $momentumIndicators = new MomentumIndicators($client);
 
         self::assertInstanceOf(
             MovingAverageConvergenceDivergence::class,
-            $momentumIndicators->movingAverageConvergenceDivergenceExtension('AAPL')->values[0],
+            $momentumIndicators->movingAverageConvergenceDivergenceExtension('AAPL', seriesType: SeriesTypeEnum::Open)->values[0],
         );
+        self::assertSame('/macdext', $client->getLastPath());
+        self::assertSame('open', $client->getLastQueryParams()['series_type']);
     }
 
     public function testMoneyFlowIndex(): void

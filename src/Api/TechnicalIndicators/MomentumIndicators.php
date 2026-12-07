@@ -1639,6 +1639,7 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?SeriesTypeEnum $seriesType = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -1670,6 +1671,7 @@ readonly class MomentumIndicators extends TwelveDataApi
                 'end_date' => DateUtils::formatDate($endDate),
                 'previous_close' => QueryParamsUtils::booleanAsString($previousClose),
                 'adjust' => $adjust?->value,
+                'series_type' => $seriesType?->value,
             ],
             responseFactory: fn (string $json): TechnicalIndicator => TechnicalIndicator::fromJson(
                 MovingAverageConvergenceDivergence::class,
@@ -1705,6 +1707,7 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?SeriesTypeEnum $seriesType = null,
     ): TechnicalIndicator {
         $request = $this->movingAverageConvergenceDivergenceRequest(
             $symbol,
@@ -1732,6 +1735,7 @@ readonly class MomentumIndicators extends TwelveDataApi
             $endDate,
             $previousClose,
             $adjust,
+            $seriesType,
         );
 
         return TechnicalIndicator::fromJson(
@@ -1767,6 +1771,7 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?SeriesTypeEnum $seriesType = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -1799,6 +1804,7 @@ readonly class MomentumIndicators extends TwelveDataApi
                 'end_date' => DateUtils::formatDate($endDate),
                 'previous_close' => QueryParamsUtils::booleanAsString($previousClose),
                 'adjust' => $adjust?->value,
+                'series_type' => $seriesType?->value,
             ],
             responseFactory: fn (string $json): TechnicalIndicator => TechnicalIndicator::fromJson(
                 MovingAverageConvergenceDivergenceSlope::class,
@@ -1835,6 +1841,7 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?SeriesTypeEnum $seriesType = null,
     ): TechnicalIndicator {
         $request = $this->movingAverageConvergenceDivergenceSlopeRequest(
             $symbol,
@@ -1863,6 +1870,7 @@ readonly class MomentumIndicators extends TwelveDataApi
             $endDate,
             $previousClose,
             $adjust,
+            $seriesType,
         );
 
         return TechnicalIndicator::fromJson(
@@ -1900,6 +1908,7 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?SeriesTypeEnum $seriesType = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -1934,6 +1943,7 @@ readonly class MomentumIndicators extends TwelveDataApi
                 'end_date' => DateUtils::formatDate($endDate),
                 'previous_close' => QueryParamsUtils::booleanAsString($previousClose),
                 'adjust' => $adjust?->value,
+                'series_type' => $seriesType?->value,
             ],
             responseFactory: fn (string $json): TechnicalIndicator => TechnicalIndicator::fromJson(
                 MovingAverageConvergenceDivergence::class,
@@ -1972,6 +1982,7 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?SeriesTypeEnum $seriesType = null,
     ): TechnicalIndicator {
         $request = $this->movingAverageConvergenceDivergenceExtensionRequest(
             $symbol,
@@ -2002,6 +2013,7 @@ readonly class MomentumIndicators extends TwelveDataApi
             $endDate,
             $previousClose,
             $adjust,
+            $seriesType,
         );
 
         return TechnicalIndicator::fromJson(
