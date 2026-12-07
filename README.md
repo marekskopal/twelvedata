@@ -119,7 +119,7 @@ You can also use any other WebSocket library by implementing `WebSocketClientInt
 * Funds                          ✅
 * Commodities                    ✅
 * Fixed Income                   ✅
-* Indices List                   ✅
+* Indices List                   ⚠️ deprecated (no longer documented by Twelve Data)
 #### Discovery
 * Symbol Search                  ✅
 * Cross listings                 ✅

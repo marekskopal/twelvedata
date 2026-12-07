@@ -332,7 +332,10 @@ readonly class AssetCatalogs extends TwelveDataApi
         );
     }
 
-    /** @return BatchableRequest<Indices> */
+    /**
+     * @deprecated The /indices endpoint is no longer documented by Twelve Data and returns no data.
+     * @return BatchableRequest<Indices>
+     */
     public function indicesRequest(
         ?string $symbol = null,
         ?string $figi = null,
@@ -359,6 +362,7 @@ readonly class AssetCatalogs extends TwelveDataApi
         );
     }
 
+    /** @deprecated The /indices endpoint is no longer documented by Twelve Data and returns no data. */
     public function indices(
         ?string $symbol = null,
         ?string $figi = null,
