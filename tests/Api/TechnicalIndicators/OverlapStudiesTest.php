@@ -213,12 +213,14 @@ final class OverlapStudiesTest extends TestCase
 
     public function testParabolicStopAndReverseExtended(): void
     {
-        $overlapStudies = new OverlapStudies(ClientFixture::createWithResponse('parabolic_stop_and_reverse_extended.json'));
+        $client = ClientFixture::createWithResponse('parabolic_stop_and_reverse_extended.json');
+        $overlapStudies = new OverlapStudies($client);
 
         self::assertInstanceOf(
             ParabolicStopAndReverseExtended::class,
             $overlapStudies->parabolicStopAndReverseExtended('AAPL')->values[0],
         );
+        self::assertSame('/sarext', $client->getLastPath());
     }
 
     public function testSimpleMovingAverage(): void
