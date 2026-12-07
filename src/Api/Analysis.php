@@ -26,6 +26,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $exchange = null,
         ?string $country = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -38,6 +39,7 @@ readonly class Analysis extends TwelveDataApi
                 'cusip' => $cusip,
                 'exchange' => $exchange,
                 'country' => $country,
+                'mic_code' => $micCode,
             ],
             responseFactory: EarningsEstimate::fromJson(...),
         );
@@ -50,8 +52,9 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $exchange = null,
         ?string $country = null,
+        ?string $micCode = null,
     ): EarningsEstimate {
-        return $this->earningsEstimateRequest($symbol, $figi, $isin, $cusip, $exchange, $country)->execute($this->client);
+        return $this->earningsEstimateRequest($symbol, $figi, $isin, $cusip, $exchange, $country, $micCode)->execute($this->client);
     }
 
     /** @return BatchableRequest<RevenueEstimate> */
@@ -63,6 +66,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $country = null,
         ?string $exchange = null,
         ?int $dp = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -76,6 +80,7 @@ readonly class Analysis extends TwelveDataApi
                 'country' => $country,
                 'exchange' => $exchange,
                 'dp' => $dp,
+                'mic_code' => $micCode,
             ],
             responseFactory: RevenueEstimate::fromJson(...),
         );
@@ -89,8 +94,9 @@ readonly class Analysis extends TwelveDataApi
         ?string $country = null,
         ?string $exchange = null,
         ?int $dp = null,
+        ?string $micCode = null,
     ): RevenueEstimate {
-        return $this->revenueEstimateRequest($symbol, $figi, $isin, $cusip, $country, $exchange, $dp)->execute($this->client);
+        return $this->revenueEstimateRequest($symbol, $figi, $isin, $cusip, $country, $exchange, $dp, $micCode)->execute($this->client);
     }
 
     /** @return BatchableRequest<EpsTrend> */
@@ -101,6 +107,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -113,6 +120,7 @@ readonly class Analysis extends TwelveDataApi
                 'cusip' => $cusip,
                 'exchange' => $exchange,
                 'country' => $country,
+                'mic_code' => $micCode,
             ],
             responseFactory: EpsTrend::fromJson(...),
         );
@@ -125,8 +133,9 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): EpsTrend {
-        return $this->epsTrendRequest($symbol, $figi, $isin, $cusip, $country, $exchange)->execute($this->client);
+        return $this->epsTrendRequest($symbol, $figi, $isin, $cusip, $country, $exchange, $micCode)->execute($this->client);
     }
 
     /** @return BatchableRequest<EpsRevisions> */
@@ -137,6 +146,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -149,6 +159,7 @@ readonly class Analysis extends TwelveDataApi
                 'cusip' => $cusip,
                 'exchange' => $exchange,
                 'country' => $country,
+                'mic_code' => $micCode,
             ],
             responseFactory: EpsRevisions::fromJson(...),
         );
@@ -161,8 +172,9 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): EpsRevisions {
-        return $this->epsRevisionsRequest($symbol, $figi, $isin, $cusip, $country, $exchange)->execute($this->client);
+        return $this->epsRevisionsRequest($symbol, $figi, $isin, $cusip, $country, $exchange, $micCode)->execute($this->client);
     }
 
     /** @return BatchableRequest<GrowthEstimates> */
@@ -173,6 +185,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -185,6 +198,7 @@ readonly class Analysis extends TwelveDataApi
                 'cusip' => $cusip,
                 'exchange' => $exchange,
                 'country' => $country,
+                'mic_code' => $micCode,
             ],
             responseFactory: GrowthEstimates::fromJson(...),
         );
@@ -197,8 +211,9 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): GrowthEstimates {
-        return $this->growthEstimatesRequest($symbol, $figi, $isin, $cusip, $country, $exchange)->execute($this->client);
+        return $this->growthEstimatesRequest($symbol, $figi, $isin, $cusip, $country, $exchange, $micCode)->execute($this->client);
     }
 
     /** @return BatchableRequest<Recommendations> */
@@ -209,6 +224,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -221,6 +237,7 @@ readonly class Analysis extends TwelveDataApi
                 'cusip' => $cusip,
                 'exchange' => $exchange,
                 'country' => $country,
+                'mic_code' => $micCode,
             ],
             responseFactory: Recommendations::fromJson(...),
         );
@@ -233,8 +250,9 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): Recommendations {
-        return $this->recommendationsRequest($symbol, $figi, $isin, $cusip, $country, $exchange)->execute($this->client);
+        return $this->recommendationsRequest($symbol, $figi, $isin, $cusip, $country, $exchange, $micCode)->execute($this->client);
     }
 
     /** @return BatchableRequest<PriceTarget> */
@@ -245,6 +263,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -257,6 +276,7 @@ readonly class Analysis extends TwelveDataApi
                 'cusip' => $cusip,
                 'exchange' => $exchange,
                 'country' => $country,
+                'mic_code' => $micCode,
             ],
             responseFactory: PriceTarget::fromJson(...),
         );
@@ -269,8 +289,9 @@ readonly class Analysis extends TwelveDataApi
         ?string $cusip = null,
         ?string $country = null,
         ?string $exchange = null,
+        ?string $micCode = null,
     ): PriceTarget {
-        return $this->priceTargetRequest($symbol, $figi, $isin, $cusip, $country, $exchange)->execute($this->client);
+        return $this->priceTargetRequest($symbol, $figi, $isin, $cusip, $country, $exchange, $micCode)->execute($this->client);
     }
 
     /** @return BatchableRequest<AnalystRatingsSnapshot> */
@@ -283,6 +304,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $exchange = null,
         ?RatingChangeEnum $ratingChange = null,
         ?int $outputsize = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -297,6 +319,7 @@ readonly class Analysis extends TwelveDataApi
                 'country' => $country,
                 'rating_change' => $ratingChange?->value,
                 'outputsize' => $outputsize,
+                'mic_code' => $micCode,
             ],
             responseFactory: AnalystRatingsSnapshot::fromJson(...),
         );
@@ -311,6 +334,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $exchange = null,
         ?RatingChangeEnum $ratingChange = null,
         ?int $outputsize = null,
+        ?string $micCode = null,
     ): AnalystRatingsSnapshot {
         return $this->analystRatingsSnapshotRequest(
             $symbol,
@@ -321,6 +345,7 @@ readonly class Analysis extends TwelveDataApi
             $exchange,
             $ratingChange,
             $outputsize,
+            $micCode,
         )->execute($this->client);
     }
 
@@ -334,6 +359,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $exchange = null,
         ?RatingChangeEnum $ratingChange = null,
         ?int $outputsize = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -348,6 +374,7 @@ readonly class Analysis extends TwelveDataApi
                 'country' => $country,
                 'rating_change' => $ratingChange?->value,
                 'outputsize' => $outputsize,
+                'mic_code' => $micCode,
             ],
             responseFactory: AnalystRatingsUsEquities::fromJson(...),
         );
@@ -362,6 +389,7 @@ readonly class Analysis extends TwelveDataApi
         ?string $exchange = null,
         ?RatingChangeEnum $ratingChange = null,
         ?int $outputsize = null,
+        ?string $micCode = null,
     ): AnalystRatingsUsEquities {
         return $this->analystRatingsUsEquitiesRequest(
             $symbol,
@@ -372,6 +400,7 @@ readonly class Analysis extends TwelveDataApi
             $exchange,
             $ratingChange,
             $outputsize,
+            $micCode,
         )->execute($this->client);
     }
 }

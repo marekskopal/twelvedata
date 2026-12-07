@@ -61,82 +61,106 @@ final class AnalysisTest extends TestCase
 {
     public function testEarningsEstimate(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('earnings_estimate.json'));
+        $client = ClientFixture::createWithResponse('earnings_estimate.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             EarningsEstimate::class,
-            $analysis->earningsEstimate('AAPL'),
+            $analysis->earningsEstimate('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/earnings_estimate', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testRevenueEstimate(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('revenue_estimate.json'));
+        $client = ClientFixture::createWithResponse('revenue_estimate.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             RevenueEstimate::class,
-            $analysis->revenueEstimate('AAPL'),
+            $analysis->revenueEstimate('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/revenue_estimate', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testEpsTrend(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('eps_trend.json'));
+        $client = ClientFixture::createWithResponse('eps_trend.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             EpsTrend::class,
-            $analysis->epsTrend('AAPL'),
+            $analysis->epsTrend('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/eps_trend', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testEpsRevisions(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('eps_revisions.json'));
+        $client = ClientFixture::createWithResponse('eps_revisions.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             EpsRevisions::class,
-            $analysis->epsRevisions('AAPL'),
+            $analysis->epsRevisions('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/eps_revisions', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testGrowthEstimates(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('growth_estimates.json'));
+        $client = ClientFixture::createWithResponse('growth_estimates.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             GrowthEstimates::class,
-            $analysis->growthEstimates('AAPL'),
+            $analysis->growthEstimates('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/growth_estimates', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testRecommendations(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('recommendations.json'));
+        $client = ClientFixture::createWithResponse('recommendations.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             Recommendations::class,
-            $analysis->recommendations('AAPL'),
+            $analysis->recommendations('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/recommendations', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testPriceTarget(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('price_target.json'));
+        $client = ClientFixture::createWithResponse('price_target.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             PriceTarget::class,
-            $analysis->priceTarget('AAPL'),
+            $analysis->priceTarget('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/price_target', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testAnalystRatingsSnapshot(): void
     {
-        $analysis = new Analysis(ClientFixture::createWithResponse('analyst_ratings_snapshot.json'));
+        $client = ClientFixture::createWithResponse('analyst_ratings_snapshot.json');
+        $analysis = new Analysis($client);
 
         self::assertInstanceOf(
             AnalystRatingsSnapshot::class,
-            $analysis->analystRatingsSnapshot('AAPL'),
+            $analysis->analystRatingsSnapshot('AAPL', micCode: 'XNGS'),
         );
+        self::assertSame('/analyst_ratings/light', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 
     public function testAnalystRatingsUsEquities(): void
@@ -146,8 +170,9 @@ final class AnalysisTest extends TestCase
 
         self::assertInstanceOf(
             AnalystRatingsUsEquities::class,
-            $analysis->analystRatingsUsEquities('AAPL'),
+            $analysis->analystRatingsUsEquities('AAPL', micCode: 'XNGS'),
         );
         self::assertSame('/analyst_ratings/us_equities', $client->getLastPath());
+        self::assertSame('XNGS', $client->getLastQueryParams()['mic_code']);
     }
 }
