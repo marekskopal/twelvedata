@@ -131,12 +131,16 @@ final class AssetCatalogsTest extends TestCase
 
     public function testBonds(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('bonds.json');
+        $referenceData = new AssetCatalogs($client);
 
         self::assertInstanceOf(
             Bonds::class,
-            $referenceData->bonds('AJXA'),
+            $referenceData->bonds(showPlan: true),
         );
+        self::assertSame('/bonds', $client->getLastPath());
+        self::assertSame('true', $client->getLastQueryParams()['show_plan']);
+        self::assertArrayNotHasKey('include_delisted', $client->getLastQueryParams());
     }
 
     public function testIndices(): void

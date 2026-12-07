@@ -297,7 +297,7 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'country' => $country,
                 'format' => $format?->value,
                 'delimiter' => $delimiter,
-                'include_delisted' => QueryParamsUtils::booleanAsString($showPlan),
+                'show_plan' => QueryParamsUtils::booleanAsString($showPlan),
                 'page' => $page,
                 'outputsize' => $outputsize,
             ],
