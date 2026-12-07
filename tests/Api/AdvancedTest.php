@@ -6,8 +6,6 @@ namespace MarekSkopal\TwelveData\Tests\Api;
 
 use MarekSkopal\TwelveData\Api\Advanced;
 use MarekSkopal\TwelveData\Api\TwelveDataApi;
-use MarekSkopal\TwelveData\Client\Client;
-use MarekSkopal\TwelveData\Config\Config;
 use MarekSkopal\TwelveData\Dto\Advanced\ApiUsage;
 use MarekSkopal\TwelveData\Tests\Fixtures\Client\ClientFixture;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -16,18 +14,19 @@ use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Advanced::class)]
 #[UsesClass(TwelveDataApi::class)]
-#[UsesClass(Client::class)]
-#[UsesClass(Config::class)]
 #[UsesClass(ApiUsage::class)]
 final class AdvancedTest extends TestCase
 {
     public function testApiUsage(): void
     {
-        $advanced = new Advanced(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('api_usage.json');
+        $advanced = new Advanced($client);
 
         self::assertInstanceOf(
             ApiUsage::class,
-            $advanced->apiUsage(),
+            $advanced->apiUsage(timezone: 'Europe/Prague'),
         );
+        self::assertSame('/api_usage', $client->getLastPath());
+        self::assertSame('Europe/Prague', $client->getLastQueryParams()['timezone']);
     }
 }
