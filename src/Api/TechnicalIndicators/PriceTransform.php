@@ -1218,7 +1218,7 @@ readonly class PriceTransform extends TwelveDataApi
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
         return new BatchableRequest(
-            path: '/ceil',
+            path: '/log10',
             queryParams: [
                 'symbol' => $symbol,
                 'interval' => $interval->value,

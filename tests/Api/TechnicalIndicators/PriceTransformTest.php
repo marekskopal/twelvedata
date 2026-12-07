@@ -167,12 +167,14 @@ final class PriceTransformTest extends TestCase
 
     public function testBase10Logarithm(): void
     {
-        $priceTransform = new PriceTransform(ClientFixture::createWithResponse('base10_logarithm.json'));
+        $client = ClientFixture::createWithResponse('base10_logarithm.json');
+        $priceTransform = new PriceTransform($client);
 
         self::assertInstanceOf(
             Base10Logarithm::class,
             $priceTransform->base10Logarithm('AAPL')->values[0],
         );
+        self::assertSame('/log10', $client->getLastPath());
     }
 
     public function testMedianPrice(): void
