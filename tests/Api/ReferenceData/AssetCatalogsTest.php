@@ -133,12 +133,16 @@ final class AssetCatalogsTest extends TestCase
 
     public function testFunds(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('funds.json');
+        $referenceData = new AssetCatalogs($client);
 
-        self::assertInstanceOf(
-            Funds::class,
-            $referenceData->funds('0P00000AMH'),
-        );
+        $funds = $referenceData->funds(cik: '0000036405', micCode: 'XMUN', showPlan: true);
+
+        self::assertNotNull($funds->result->list[0]->access);
+        self::assertSame('/funds', $client->getLastPath());
+        self::assertSame('0000036405', $client->getLastQueryParams()['cik']);
+        self::assertSame('XMUN', $client->getLastQueryParams()['mic_code']);
+        self::assertSame('true', $client->getLastQueryParams()['show_plan']);
     }
 
     public function testBonds(): void

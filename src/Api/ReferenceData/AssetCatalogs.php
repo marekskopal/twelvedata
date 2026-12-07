@@ -251,6 +251,9 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?bool $includeDelisted = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?string $cik = null,
+        ?string $micCode = null,
+        ?bool $showPlan = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/funds',
@@ -267,6 +270,9 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'include_delisted' => QueryParamsUtils::booleanAsString($includeDelisted),
                 'page' => $page,
                 'outputsize' => $outputsize,
+                'cik' => $cik,
+                'mic_code' => $micCode,
+                'show_plan' => QueryParamsUtils::booleanAsString($showPlan),
             ],
             responseFactory: Funds::fromJson(...),
         );
@@ -285,6 +291,9 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?bool $includeDelisted = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?string $cik = null,
+        ?string $micCode = null,
+        ?bool $showPlan = null,
     ): Funds {
         return $this->fundsRequest(
             $symbol,
@@ -299,6 +308,9 @@ readonly class AssetCatalogs extends TwelveDataApi
             $includeDelisted,
             $page,
             $outputsize,
+            $cik,
+            $micCode,
+            $showPlan,
         )->execute($this->client);
     }
 

@@ -1,0 +1,44 @@
+{
+    "result": {
+        "count": 222216,
+        "list": [
+            {
+                "symbol": "00V0",
+                "name": "Vermögensmanagement Chance Fund",
+                "country": "Germany",
+                "currency": "EUR",
+                "exchange": "Munich",
+                "mic_code": "XMUN",
+                "type": "Mutual Fund",
+                "figi_code": "BBG00YFHKTD1",
+                "cfi_code": "CECGLS",
+                "isin": "request_access_via_add_ons",
+                "cusip": "request_access_via_add_ons",
+                "access": {
+                    "global": "Grow",
+                    "plan": "Grow",
+                    "plan_business": "Venture"
+                }
+            },
+            {
+                "symbol": "0106J0",
+                "name": "Daishin KOSPI200 Index Securities Feeder Investment Trust",
+                "country": "South Korea",
+                "currency": "KRW",
+                "exchange": "KRX",
+                "mic_code": "XKRX",
+                "type": "Mutual Fund",
+                "figi_code": "BBG01Y4D72V5",
+                "cfi_code": "CEMGMU",
+                "isin": "request_access_via_add_ons",
+                "cusip": "request_access_via_add_ons",
+                "access": {
+                    "global": "Pro",
+                    "plan": "Pro",
+                    "plan_business": "Venture"
+                }
+            }
+        ]
+    },
+    "status": "ok"
+}
