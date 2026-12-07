@@ -998,6 +998,7 @@ readonly class Fundamentals extends TwelveDataApi
         ?string $language = null,
         ?string $timezone = null,
         ?int $outputsize = null,
+        ?int $page = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -1015,6 +1016,7 @@ readonly class Fundamentals extends TwelveDataApi
                 'language' => $language,
                 'timezone' => $timezone,
                 'outputsize' => $outputsize,
+                'page' => $page,
             ],
             responseFactory: PressReleases::fromJson(...),
         );
@@ -1032,6 +1034,7 @@ readonly class Fundamentals extends TwelveDataApi
         ?string $language = null,
         ?string $timezone = null,
         ?int $outputsize = null,
+        ?int $page = null,
     ): PressReleases {
         return $this->pressReleasesRequest(
             $symbol,
@@ -1045,6 +1048,7 @@ readonly class Fundamentals extends TwelveDataApi
             $language,
             $timezone,
             $outputsize,
+            $page,
         )->execute($this->client);
     }
 

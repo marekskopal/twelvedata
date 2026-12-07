@@ -6,15 +6,17 @@ namespace MarekSkopal\TwelveData\Dto\Fundamentals;
 
 /**
  * @phpstan-import-type PressReleaseType from PressRelease
+ * @phpstan-import-type PressReleasesPaginationType from PressReleasesPagination
  * @phpstan-type PressReleasesType array{
  *     press_releases: list<PressReleaseType>,
  *     status: string,
+ *     pagination?: PressReleasesPaginationType,
  * }
  */
 readonly class PressReleases
 {
     /** @param list<PressRelease> $pressReleases */
-    public function __construct(public array $pressReleases, public string $status,)
+    public function __construct(public array $pressReleases, public string $status, public ?PressReleasesPagination $pagination = null,)
     {
     }
 
@@ -35,6 +37,7 @@ readonly class PressReleases
                 $data['press_releases'],
             ),
             status: $data['status'],
+            pagination: isset($data['pagination']) ? PressReleasesPagination::fromArray($data['pagination']) : null,
         );
     }
 }

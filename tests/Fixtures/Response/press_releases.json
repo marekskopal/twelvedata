@@ -1,0 +1,35 @@
+{
+    "pagination": {
+        "current_page": 1,
+        "per_page": 2
+    },
+    "press_releases": [
+        {
+            "id": "20261203FL11710",
+            "datetime": "2026-12-03T14:57:00Z",
+            "title": "Qtonic Quantum Corp Adds Retired General Who Helped Run the Pentagon's Networks, One Day After NSA Says Accelerate",
+            "body": "\n<p><i>Brig. Gen. (Ret.) Michael L. Cornell, former J6 Vice Director of the Defense Information Systems Agency, becomes the company's sixth retired general as eight technology leaders back the NSA's c",
+            "style": "\n/* Style Definitions */\nspan.prnews_span\n{\nfont-size:8pt;\nfont-family:\"Arial\";\ncolor:black;\n}\na.prnews_a\n{\ncolor:blue;\n}\nli.prnews_li\n{\nfont-size:8pt;\nfont-family:\"Arial\";\ncolor:black;\n}\np.prnews_p\n{\nfont-size:0.62em;\nfont-family:\"Arial\";\ncolor:black;\nmargin:0in;\n}\n\n",
+            "language": [
+                "en-US"
+            ],
+            "source": "Qtonic Quantum Corp.",
+            "subjects": []
+        },
+        {
+            "id": "20261111LN94956",
+            "datetime": "2026-11-11T13:37:00Z",
+            "title": "Famous Investors Face a Nov. 16 Holdings Deadline While Recent Filings Fill In the Gap",
+            "body": "\n<p><span class=\"legendSpanClass\">NEW YORK</span>, <span class=\"legendSpanClass\">Nov. 11, 2026</span> /PRNewswire/ -- <a href=\"https://market-updates.com/\" target=\"_blank\" rel=\"nofollow\"><i>Market Upd",
+            "style": "\n/* Style Definitions */\nspan.prnews_span\n{\nfont-size:8pt;\nfont-family:\"Arial\";\ncolor:black;\n}\na.prnews_a\n{\ncolor:blue;\n}\nli.prnews_li\n{\nfont-size:8pt;\nfont-family:\"Arial\";\ncolor:black;\n}\np.prnews_p\n{\nfont-size:0.62em;\nfont-family:\"Arial\";\ncolor:black;\nmargin:0in;\n}\n\n",
+            "language": [
+                "en-US"
+            ],
+            "source": "Market Updates",
+            "subjects": [
+                "Investments Opinions"
+            ]
+        }
+    ],
+    "status": "ok"
+}

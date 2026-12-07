@@ -84,6 +84,7 @@ use MarekSkopal\TwelveData\Dto\Fundamentals\MarketCapitalizationMarketCap;
 use MarekSkopal\TwelveData\Dto\Fundamentals\Meta;
 use MarekSkopal\TwelveData\Dto\Fundamentals\PressRelease;
 use MarekSkopal\TwelveData\Dto\Fundamentals\PressReleases;
+use MarekSkopal\TwelveData\Dto\Fundamentals\PressReleasesPagination;
 use MarekSkopal\TwelveData\Dto\Fundamentals\Profile;
 use MarekSkopal\TwelveData\Dto\Fundamentals\Splits;
 use MarekSkopal\TwelveData\Dto\Fundamentals\SplitsCalendar;
@@ -193,6 +194,7 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(Meta::class)]
 #[UsesClass(PressRelease::class)]
 #[UsesClass(PressReleases::class)]
+#[UsesClass(PressReleasesPagination::class)]
 #[UsesClass(Profile::class)]
 #[UsesClass(Splits::class)]
 #[UsesClass(SplitsSplit::class)]
@@ -393,12 +395,16 @@ final class FundamentalsTest extends TestCase
 
     public function testPressReleases(): void
     {
-        $fundamentals = new Fundamentals(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('press_releases.json');
+        $fundamentals = new Fundamentals($client);
 
-        self::assertInstanceOf(
-            PressReleases::class,
-            $fundamentals->pressReleases('AAPL'),
-        );
+        $pressReleases = $fundamentals->pressReleases('AAPL', outputsize: 2, page: 1);
+
+        self::assertCount(2, $pressReleases->pressReleases);
+        self::assertSame(1, $pressReleases->pagination?->currentPage);
+        self::assertSame(2, $pressReleases->pagination->perPage);
+        self::assertSame('/press_releases', $client->getLastPath());
+        self::assertSame(1, $client->getLastQueryParams()['page']);
     }
 
     public function testLastChanges(): void
