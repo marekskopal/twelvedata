@@ -48,10 +48,10 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
  *             brokerages: list<string>,
  *         },
  *         sustainability: array{
- *             score: int|null,
+ *             score?: int|null,
  *             corporate_esg_pillars: MutualFundEsgPillarsType,
  *             sustainable_investment: bool,
- *             corporate_aum: float|null,
+ *             corporate_aum?: float|null,
  *         },
  *     },
  *     status: string,

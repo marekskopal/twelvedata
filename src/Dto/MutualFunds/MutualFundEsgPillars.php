@@ -6,9 +6,9 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 
 /**
  * @phpstan-type MutualFundEsgPillarsType array{
- *     environmental: float|null,
- *     social: float|null,
- *     governance: float|null,
+ *     environmental?: float|null,
+ *     social?: float|null,
+ *     governance?: float|null,
  * }
  */
 readonly class MutualFundEsgPillars

@@ -7,8 +7,8 @@ namespace MarekSkopal\TwelveData\Dto\Etfs;
 /**
  * @phpstan-type EtfAnnualTotalReturnType array{
  *     year: int,
- *     share_class_return: float|null,
- *     category_return: float|null,
+ *     share_class_return?: float|null,
+ *     category_return?: float|null,
  * }
  */
 readonly class EtfAnnualTotalReturn

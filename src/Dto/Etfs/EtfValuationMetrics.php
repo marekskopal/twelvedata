@@ -6,10 +6,10 @@ namespace MarekSkopal\TwelveData\Dto\Etfs;
 
 /**
  * @phpstan-type EtfValuationMetricsType array{
- *     price_to_earnings: float|null,
- *     price_to_book: float|null,
- *     price_to_sales: float|null,
- *     price_to_cashflow: float|null,
+ *     price_to_earnings?: float|null,
+ *     price_to_book?: float|null,
+ *     price_to_sales?: float|null,
+ *     price_to_cashflow?: float|null,
  * }
  */
 readonly class EtfValuationMetrics

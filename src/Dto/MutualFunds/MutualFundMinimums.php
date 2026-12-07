@@ -6,10 +6,10 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 
 /**
  * @phpstan-type MutualFundMinimumsType array{
- *     initial_investment: float|null,
- *     additional_investment: float|null,
- *     initial_ira_investment: float|null,
- *     additional_ira_investment: float|null,
+ *     initial_investment?: float|null,
+ *     additional_investment?: float|null,
+ *     initial_ira_investment?: float|null,
+ *     additional_ira_investment?: float|null,
  * }
  */
 readonly class MutualFundMinimums

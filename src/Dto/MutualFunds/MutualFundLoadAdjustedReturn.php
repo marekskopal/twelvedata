@@ -7,7 +7,7 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 /**
  * @phpstan-type MutualFundLoadAdjustedReturnType array{
  *     period: string,
- *     return: float|null,
+ *     return?: float|null,
  * }
  */
 readonly class MutualFundLoadAdjustedReturn

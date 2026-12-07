@@ -12,14 +12,14 @@ namespace MarekSkopal\TwelveData\Dto\Etfs;
  *     fund_type: string,
  *     currency: string,
  *     share_class_inception_date: string,
- *     ytd_return: float|null,
- *     expense_ratio_net: float|null,
- *     yield: float|null,
- *     nav: float|null,
- *     last_price: float|null,
- *     turnover_rate: float|null,
- *     net_assets: float|null,
- *     overview: string|null,
+ *     ytd_return?: float|null,
+ *     expense_ratio_net?: float|null,
+ *     yield?: float|null,
+ *     nav?: float|null,
+ *     last_price?: float|null,
+ *     turnover_rate?: float|null,
+ *     net_assets?: float|null,
+ *     overview?: string|null,
  * }
  */
 readonly class EtfSummaryData

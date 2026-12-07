@@ -6,10 +6,10 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 
 /**
  * @phpstan-type MutualFundPricingType array{
- *     nav: float|null,
- *     '12_month_low': float|null,
- *     '12_month_high': float|null,
- *     last_month: float|null,
+ *     nav?: float|null,
+ *     '12_month_low'?: float|null,
+ *     '12_month_high'?: float|null,
+ *     last_month?: float|null,
  * }
  */
 readonly class MutualFundPricing

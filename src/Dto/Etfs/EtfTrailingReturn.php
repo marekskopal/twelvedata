@@ -7,8 +7,8 @@ namespace MarekSkopal\TwelveData\Dto\Etfs;
 /**
  * @phpstan-type EtfTrailingReturnType array{
  *     period: string,
- *     share_class_return: float|null,
- *     category_return: float|null,
+ *     share_class_return?: float|null,
+ *     category_return?: float|null,
  * }
  */
 readonly class EtfTrailingReturn

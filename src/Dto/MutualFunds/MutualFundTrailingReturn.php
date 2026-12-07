@@ -7,9 +7,9 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 /**
  * @phpstan-type MutualFundTrailingReturnType array{
  *     period: string,
- *     share_class_return: float|null,
- *     category_return: float|null,
- *     rank_in_category: int|null,
+ *     share_class_return?: float|null,
+ *     category_return?: float|null,
+ *     rank_in_category?: int|null,
  * }
  */
 readonly class MutualFundTrailingReturn

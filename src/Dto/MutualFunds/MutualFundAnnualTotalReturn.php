@@ -7,8 +7,8 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 /**
  * @phpstan-type MutualFundAnnualTotalReturnType array{
  *     year: int,
- *     share_class_return: float|null,
- *     category_return: float|null,
+ *     share_class_return?: float|null,
+ *     category_return?: float|null,
  * }
  */
 readonly class MutualFundAnnualTotalReturn

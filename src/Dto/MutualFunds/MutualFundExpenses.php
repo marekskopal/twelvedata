@@ -6,8 +6,8 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 
 /**
  * @phpstan-type MutualFundExpensesType array{
- *     expense_ratio_gross: float|null,
- *     expense_ratio_net: float|null,
+ *     expense_ratio_gross?: float|null,
+ *     expense_ratio_net?: float|null,
  * }
  */
 readonly class MutualFundExpenses

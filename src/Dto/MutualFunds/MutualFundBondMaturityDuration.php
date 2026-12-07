@@ -6,8 +6,8 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 
 /**
  * @phpstan-type MutualFundBondMaturityDurationType array{
- *     fund: float|null,
- *     category: float|null,
+ *     fund?: float|null,
+ *     category?: float|null,
  * }
  */
 readonly class MutualFundBondMaturityDuration

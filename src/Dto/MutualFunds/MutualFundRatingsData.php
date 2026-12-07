@@ -6,9 +6,9 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 
 /**
  * @phpstan-type MutualFundRatingsDataType array{
- *     performance_rating: int|null,
- *     risk_rating: int|null,
- *     return_rating: int|null,
+ *     performance_rating?: int|null,
+ *     risk_rating?: int|null,
+ *     return_rating?: int|null,
  * }
  */
 readonly class MutualFundRatingsData

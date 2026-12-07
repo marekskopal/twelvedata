@@ -7,10 +7,10 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 /**
  * @phpstan-type MutualFundQuarterlyTotalReturnType array{
  *     year: int,
- *     q1: float|null,
- *     q2: float|null,
- *     q3: float|null,
- *     q4: float|null,
+ *     q1?: float|null,
+ *     q2?: float|null,
+ *     q3?: float|null,
+ *     q4?: float|null,
  * }
  */
 readonly class MutualFundQuarterlyTotalReturn
