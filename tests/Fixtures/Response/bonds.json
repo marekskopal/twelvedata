@@ -1,0 +1,36 @@
+{
+    "result": {
+        "count": 181,
+        "list": [
+            {
+                "symbol": "ABXL",
+                "name": "Abacus Global Management Inc.",
+                "country": "",
+                "currency": "USD",
+                "exchange": "IEX",
+                "mic_code": "IEXG",
+                "type": "Bond",
+                "access": {
+                    "global": "Basic",
+                    "plan": "Basic",
+                    "plan_business": "Basic"
+                }
+            },
+            {
+                "symbol": "ADAMG",
+                "name": "Adamas Trust Inc.",
+                "country": "",
+                "currency": "USD",
+                "exchange": "IEX",
+                "mic_code": "IEXG",
+                "type": "Bond",
+                "access": {
+                    "global": "Basic",
+                    "plan": "Basic",
+                    "plan_business": "Basic"
+                }
+            }
+        ]
+    },
+    "status": "ok"
+}

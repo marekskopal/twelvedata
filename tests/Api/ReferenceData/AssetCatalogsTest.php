@@ -8,6 +8,7 @@ use MarekSkopal\TwelveData\Api\ReferenceData\AssetCatalogs;
 use MarekSkopal\TwelveData\Api\TwelveDataApi;
 use MarekSkopal\TwelveData\Client\Client;
 use MarekSkopal\TwelveData\Config\Config;
+use MarekSkopal\TwelveData\Dto\ReferenceData\Access;
 use MarekSkopal\TwelveData\Dto\ReferenceData\Bonds;
 use MarekSkopal\TwelveData\Dto\ReferenceData\BondsResult;
 use MarekSkopal\TwelveData\Dto\ReferenceData\BondsResultList;
@@ -51,6 +52,7 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(QueryParamsUtils::class)]
 #[UsesClass(Bonds::class)]
 #[UsesClass(BondsResultList::class)]
+#[UsesClass(Access::class)]
 #[UsesClass(BondsResult::class)]
 #[UsesClass(CryptocurrencyPairs::class)]
 #[UsesClass(CryptocurrencyPairsData::class)]
@@ -141,12 +143,17 @@ final class AssetCatalogsTest extends TestCase
 
     public function testBonds(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('bonds.json');
+        $referenceData = new AssetCatalogs($client);
 
-        self::assertInstanceOf(
-            Bonds::class,
-            $referenceData->bonds('AJXA'),
-        );
+        $bonds = $referenceData->bonds(showPlan: true, micCode: 'IEXG');
+
+        self::assertSame('IEXG', $bonds->result->list[0]->micCode);
+        self::assertSame('Basic', $bonds->result->list[0]->access?->plan);
+        self::assertSame('/bonds', $client->getLastPath());
+        self::assertSame('true', $client->getLastQueryParams()['show_plan']);
+        self::assertSame('IEXG', $client->getLastQueryParams()['mic_code']);
+        self::assertArrayNotHasKey('include_delisted', $client->getLastQueryParams());
     }
 
     public function testIndices(): void

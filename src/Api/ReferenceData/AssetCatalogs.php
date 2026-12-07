@@ -312,6 +312,7 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?bool $showPlan = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?string $micCode = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/bonds',
@@ -321,9 +322,10 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'country' => $country,
                 'format' => $format?->value,
                 'delimiter' => $delimiter,
-                'include_delisted' => QueryParamsUtils::booleanAsString($showPlan),
+                'show_plan' => QueryParamsUtils::booleanAsString($showPlan),
                 'page' => $page,
                 'outputsize' => $outputsize,
+                'mic_code' => $micCode,
             ],
             responseFactory: Bonds::fromJson(...),
         );
@@ -338,8 +340,9 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?bool $showPlan = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?string $micCode = null,
     ): Bonds {
-        return $this->bondsRequest($symbol, $exchange, $country, $format, $delimiter, $showPlan, $page, $outputsize)->execute(
+        return $this->bondsRequest($symbol, $exchange, $country, $format, $delimiter, $showPlan, $page, $outputsize, $micCode)->execute(
             $this->client,
         );
     }
