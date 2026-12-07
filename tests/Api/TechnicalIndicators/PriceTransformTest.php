@@ -239,11 +239,13 @@ final class PriceTransformTest extends TestCase
 
     public function testWeightedClosePrice(): void
     {
-        $priceTransform = new PriceTransform(ClientFixture::createWithResponse('weighted_close_price.json'));
+        $client = ClientFixture::createWithResponse('weighted_close_price.json');
+        $priceTransform = new PriceTransform($client);
 
         self::assertInstanceOf(
             WeightedClosePrice::class,
             $priceTransform->weightedClosePrice('AAPL')->values[0],
         );
+        self::assertSame('/wclprice', $client->getLastPath());
     }
 }
