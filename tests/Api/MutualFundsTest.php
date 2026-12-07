@@ -171,12 +171,15 @@ final class MutualFundsTest extends TestCase
 
     public function testFamilyList(): void
     {
-        $mutualFunds = new MutualFunds(ClientFixture::createWithResponse('mutual_funds_family.json'));
+        $client = ClientFixture::createWithResponse('mutual_funds_family.json');
+        $mutualFunds = new MutualFunds($client);
 
         self::assertInstanceOf(
             MutualFundFamilyList::class,
-            $mutualFunds->familyList(),
+            $mutualFunds->familyList(fundFamily: 'Jackson National'),
         );
+        self::assertSame('/mutual_funds/family', $client->getLastPath());
+        self::assertSame('Jackson National', $client->getLastQueryParams()['fund_family']);
     }
 
     public function testTypeList(): void

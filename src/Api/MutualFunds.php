@@ -373,20 +373,21 @@ readonly class MutualFunds extends TwelveDataApi
     }
 
     /** @return BatchableRequest<MutualFundFamilyList> */
-    public function familyListRequest(?string $country = null): BatchableRequest
+    public function familyListRequest(?string $country = null, ?string $fundFamily = null,): BatchableRequest
     {
         return new BatchableRequest(
             path: '/mutual_funds/family',
             queryParams: [
                 'country' => $country,
+                'fund_family' => $fundFamily,
             ],
             responseFactory: MutualFundFamilyList::fromJson(...),
         );
     }
 
-    public function familyList(?string $country = null): MutualFundFamilyList
+    public function familyList(?string $country = null, ?string $fundFamily = null,): MutualFundFamilyList
     {
-        return $this->familyListRequest($country)->execute($this->client);
+        return $this->familyListRequest($country, $fundFamily)->execute($this->client);
     }
 
     /** @return BatchableRequest<MutualFundTypeList> */

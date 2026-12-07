@@ -121,12 +121,15 @@ final class EtfsTest extends TestCase
 
     public function testFamilyList(): void
     {
-        $etfs = new Etfs(ClientFixture::createWithResponse('etfs_family.json'));
+        $client = ClientFixture::createWithResponse('etfs_family.json');
+        $etfs = new Etfs($client);
 
         self::assertInstanceOf(
             EtfFamilyList::class,
-            $etfs->familyList(),
+            $etfs->familyList(fundFamily: 'iShares'),
         );
+        self::assertSame('/etfs/family', $client->getLastPath());
+        self::assertSame('iShares', $client->getLastQueryParams()['fund_family']);
     }
 
     public function testTypeList(): void

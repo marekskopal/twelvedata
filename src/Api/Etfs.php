@@ -245,20 +245,21 @@ readonly class Etfs extends TwelveDataApi
     }
 
     /** @return BatchableRequest<EtfFamilyList> */
-    public function familyListRequest(?string $country = null): BatchableRequest
+    public function familyListRequest(?string $country = null, ?string $fundFamily = null,): BatchableRequest
     {
         return new BatchableRequest(
             path: '/etfs/family',
             queryParams: [
                 'country' => $country,
+                'fund_family' => $fundFamily,
             ],
             responseFactory: EtfFamilyList::fromJson(...),
         );
     }
 
-    public function familyList(?string $country = null): EtfFamilyList
+    public function familyList(?string $country = null, ?string $fundFamily = null,): EtfFamilyList
     {
-        return $this->familyListRequest($country)->execute($this->client);
+        return $this->familyListRequest($country, $fundFamily)->execute($this->client);
     }
 
     /** @return BatchableRequest<EtfTypeList> */
