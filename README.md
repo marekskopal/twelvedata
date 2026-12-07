@@ -191,6 +191,7 @@ You can also use any other WebSocket library by implementing `WebSocketClientInt
 ### Money Market Funds
 
 * MMFs Directory    ✅
+* MMF Full Data     ✅
 
 ### Technical Indicators
 #### Overlap studies
