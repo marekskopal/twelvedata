@@ -1,0 +1,29 @@
+{
+    "meta": {
+        "symbol": "AAPL",
+        "name": "Apple Inc.",
+        "currency": "USD",
+        "exchange": "NASDAQ",
+        "mic_code": "XNGS",
+        "exchange_timezone": "America/New_York"
+    },
+    "earnings": [
+        {
+            "date": "2026-11-02",
+            "time": "After Hours",
+            "eps_estimate": 1.98,
+            "eps_actual": 2.1,
+            "difference": 0.12,
+            "surprise_prc": 6.06
+        },
+        {
+            "date": "2026-07-30",
+            "time": "After Hours",
+            "eps_estimate": 1.89,
+            "eps_actual": 2.02,
+            "difference": 0.13,
+            "surprise_prc": 6.88
+        }
+    ],
+    "status": "ok"
+}
