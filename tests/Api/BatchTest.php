@@ -20,6 +20,7 @@ use MarekSkopal\TwelveData\Dto\Currencies\ExchangeRate;
 use MarekSkopal\TwelveData\Enum\IntervalEnum;
 use MarekSkopal\TwelveData\Exception\BadRequestException;
 use MarekSkopal\TwelveData\Tests\Fixtures\Client\ClientFixture;
+use MarekSkopal\TwelveData\Utils\BatchUtils;
 use MarekSkopal\TwelveData\Utils\DateUtils;
 use MarekSkopal\TwelveData\Utils\Guard;
 use MarekSkopal\TwelveData\Utils\QueryParamsUtils;
@@ -40,6 +41,7 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(QuoteFiftyTwoWeek::class)]
 #[UsesClass(LatestPrice::class)]
 #[UsesClass(ExchangeRate::class)]
+#[UsesClass(BatchUtils::class)]
 #[UsesClass(DateUtils::class)]
 #[UsesClass(QueryParamsUtils::class)]
 #[UsesClass(Guard::class)]

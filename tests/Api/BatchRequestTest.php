@@ -16,6 +16,7 @@ use MarekSkopal\TwelveData\Dto\CoreData\TimeSeriesValue;
 use MarekSkopal\TwelveData\Enum\IntervalEnum;
 use MarekSkopal\TwelveData\Exception\BadRequestException;
 use MarekSkopal\TwelveData\Tests\Fixtures\Client\ClientFixture;
+use MarekSkopal\TwelveData\Utils\BatchUtils;
 use MarekSkopal\TwelveData\Utils\DateUtils;
 use MarekSkopal\TwelveData\Utils\QueryParamsUtils;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -31,6 +32,7 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(Quote::class)]
 #[UsesClass(QuoteFiftyTwoWeek::class)]
 #[UsesClass(LatestPrice::class)]
+#[UsesClass(BatchUtils::class)]
 #[UsesClass(DateUtils::class)]
 #[UsesClass(QueryParamsUtils::class)]
 #[UsesClass(BadRequestException::class)]
@@ -59,6 +61,14 @@ final class BatchRequestTest extends TestCase
         $price = $response->getLatestPrice('p_goog');
         self::assertInstanceOf(LatestPrice::class, $price);
         self::assertSame('176.47000', $price->price);
+
+        self::assertSame('/batch', $client->getLastPath());
+        self::assertSame(
+            '{"ts_aapl":{"url":"\\/time_series?symbol=AAPL&interval=1min"},'
+            . '"q_msft":{"url":"\\/quote?symbol=MSFT&interval=1day"},'
+            . '"p_goog":{"url":"\\/price?symbol=GOOG"}}',
+            $client->getLastBody(),
+        );
     }
 
     public function testIsError(): void

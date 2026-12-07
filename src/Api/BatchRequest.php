@@ -13,9 +13,9 @@ use MarekSkopal\TwelveData\Enum\IntervalEnum;
 use MarekSkopal\TwelveData\Enum\OrderEnum;
 use MarekSkopal\TwelveData\Enum\PrepostEnum;
 use MarekSkopal\TwelveData\Enum\TypeEnum;
+use MarekSkopal\TwelveData\Utils\BatchUtils;
 use MarekSkopal\TwelveData\Utils\DateUtils;
 use MarekSkopal\TwelveData\Utils\QueryParamsUtils;
-use const JSON_THROW_ON_ERROR;
 
 class BatchRequest
 {
@@ -209,10 +209,7 @@ class BatchRequest
 
     public function execute(): BatchMultiResponse
     {
-        $response = $this->client->post(
-            path: '/',
-            body: json_encode($this->requests, JSON_THROW_ON_ERROR),
-        );
+        $response = $this->client->post(path: BatchUtils::Path, body: BatchUtils::encodeRequests($this->requests));
 
         return BatchMultiResponse::fromJson($response);
     }

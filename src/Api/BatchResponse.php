@@ -6,7 +6,7 @@ namespace MarekSkopal\TwelveData\Api;
 
 use MarekSkopal\TwelveData\Dto\Batch\BatchItemError;
 use MarekSkopal\TwelveData\Exception\BadRequestException;
-use const JSON_THROW_ON_ERROR;
+use MarekSkopal\TwelveData\Utils\BatchUtils;
 
 readonly class BatchResponse
 {
@@ -21,15 +21,7 @@ readonly class BatchResponse
     /** @param array<string, BatchableRequest<object>> $requests */
     public static function fromJson(array $requests, string $json): self
     {
-        /** @var array<string, array<string, string|int|float|bool|null>> $responseContents */
-        $responseContents = json_decode($json, associative: true);
-
-        $rawItems = [];
-        foreach ($responseContents as $key => $value) {
-            $rawItems[$key] = json_encode($value, JSON_THROW_ON_ERROR);
-        }
-
-        return new self(requests: $requests, rawItems: $rawItems);
+        return new self(requests: $requests, rawItems: BatchUtils::decodeResponse($json));
     }
 
     public function isError(string $name): bool
