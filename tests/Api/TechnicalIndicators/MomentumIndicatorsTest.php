@@ -44,6 +44,7 @@ use MarekSkopal\TwelveData\Dto\TechnicalIndicators\MomentumIndicators\Stochastic
 use MarekSkopal\TwelveData\Dto\TechnicalIndicators\MomentumIndicators\UltimateOscillatorEndpoint;
 use MarekSkopal\TwelveData\Dto\TechnicalIndicators\MomentumIndicators\WilliamsPercentR;
 use MarekSkopal\TwelveData\Dto\TechnicalIndicators\TechnicalIndicator;
+use MarekSkopal\TwelveData\Enum\MaTypeEnum;
 use MarekSkopal\TwelveData\Enum\SeriesTypeEnum;
 use MarekSkopal\TwelveData\Tests\Fixtures\Client\ClientFixture;
 use MarekSkopal\TwelveData\Utils\DateUtils;
@@ -417,12 +418,20 @@ final class MomentumIndicatorsTest extends TestCase
 
     public function testStochasticRelativeStrengthIndex(): void
     {
-        $momentumIndicators = new MomentumIndicators(ClientFixture::createWithResponse('stochastic_relative_strength_index.json'));
+        $client = ClientFixture::createWithResponse('stochastic_relative_strength_index.json');
+        $momentumIndicators = new MomentumIndicators($client);
 
         self::assertInstanceOf(
             StochasticRelativeStrengthIndex::class,
-            $momentumIndicators->stochasticRelativeStrengthIndex('AAPL')->values[0],
+            $momentumIndicators->stochasticRelativeStrengthIndex(
+                'AAPL',
+                slowKmaType: MaTypeEnum::EMA,
+                slowDmaType: MaTypeEnum::WMA,
+            )->values[0],
         );
+        self::assertSame('/stochrsi', $client->getLastPath());
+        self::assertSame('EMA', $client->getLastQueryParams()['slow_kma_type']);
+        self::assertSame('WMA', $client->getLastQueryParams()['slow_dma_type']);
     }
 
     public function testUltimateOscillatorEndpoint(): void

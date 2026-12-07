@@ -3849,6 +3849,8 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?MaTypeEnum $slowKmaType = null,
+        ?MaTypeEnum $slowDmaType = null,
     ): BatchableRequest {
         Guard::requireSymbolIdentifier($symbol, $figi, $isin, $cusip);
 
@@ -3882,6 +3884,8 @@ readonly class MomentumIndicators extends TwelveDataApi
                 'end_date' => DateUtils::formatDate($endDate),
                 'previous_close' => QueryParamsUtils::booleanAsString($previousClose),
                 'adjust' => $adjust?->value,
+                'slow_kma_type' => $slowKmaType?->value,
+                'slow_dma_type' => $slowDmaType?->value,
             ],
             responseFactory: fn (string $json): TechnicalIndicator => TechnicalIndicator::fromJson(
                 StochasticRelativeStrengthIndex::class,
@@ -3919,6 +3923,8 @@ readonly class MomentumIndicators extends TwelveDataApi
         ?DateTimeImmutable $endDate = null,
         ?bool $previousClose = null,
         ?AdjustEnum $adjust = null,
+        ?MaTypeEnum $slowKmaType = null,
+        ?MaTypeEnum $slowDmaType = null,
     ): TechnicalIndicator {
         $request = $this->stochasticRelativeStrengthIndexRequest(
             $symbol,
@@ -3948,6 +3954,8 @@ readonly class MomentumIndicators extends TwelveDataApi
             $endDate,
             $previousClose,
             $adjust,
+            $slowKmaType,
+            $slowDmaType,
         );
 
         return TechnicalIndicator::fromJson(
