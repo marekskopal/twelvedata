@@ -7,10 +7,10 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 /**
  * @phpstan-import-type MutualFundEsgPillarsType from MutualFundEsgPillars
  * @phpstan-type MutualFundSustainabilityDataType array{
- *     score: int|null,
+ *     score?: int|null,
  *     corporate_esg_pillars: MutualFundEsgPillarsType,
  *     sustainable_investment: bool,
- *     corporate_aum: float|null,
+ *     corporate_aum?: float|null,
  * }
  * @phpstan-type MutualFundSustainabilityType array{
  *     mutual_fund: array{sustainability: MutualFundSustainabilityDataType},

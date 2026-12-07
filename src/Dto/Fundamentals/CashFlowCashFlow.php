@@ -10,7 +10,7 @@ namespace MarekSkopal\TwelveData\Dto\Fundamentals;
  * @phpstan-import-type CashFlowFinancingActivitiesType from CashFlowFinancingActivities
  * @phpstan-type CashFlowCashFlowType array{
  *     fiscal_date: string,
- *     quarter: int|null,
+ *     quarter?: int|null,
  *     operating_activities: CashFlowOperatingActivitiesType,
  *     investing_activities: CashFlowInvestingActivitiesType,
  *     financing_activities: CashFlowFinancingActivitiesType,

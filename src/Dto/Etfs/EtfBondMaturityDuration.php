@@ -6,8 +6,8 @@ namespace MarekSkopal\TwelveData\Dto\Etfs;
 
 /**
  * @phpstan-type EtfBondMaturityDurationType array{
- *     fund: float|null,
- *     category: float|null,
+ *     fund?: float|null,
+ *     category?: float|null,
  * }
  */
 readonly class EtfBondMaturityDuration

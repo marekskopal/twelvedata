@@ -6,18 +6,18 @@ namespace MarekSkopal\TwelveData\Dto\MutualFunds;
 
 /**
  * @phpstan-type MutualFundValuationMetricsType array{
- *     price_to_earnings: float|null,
- *     price_to_earnings_category: float|null,
- *     price_to_book: float|null,
- *     price_to_book_category: float|null,
- *     price_to_sales: float|null,
- *     price_to_sales_category: float|null,
- *     price_to_cashflow: float|null,
- *     price_to_cashflow_category: float|null,
- *     median_market_capitalization: float|null,
- *     median_market_capitalization_category: float|null,
- *     '3_year_earnings_growth': float|null,
- *     '3_year_earnings_growths_category': float|null,
+ *     price_to_earnings?: float|null,
+ *     price_to_earnings_category?: float|null,
+ *     price_to_book?: float|null,
+ *     price_to_book_category?: float|null,
+ *     price_to_sales?: float|null,
+ *     price_to_sales_category?: float|null,
+ *     price_to_cashflow?: float|null,
+ *     price_to_cashflow_category?: float|null,
+ *     median_market_capitalization?: float|null,
+ *     median_market_capitalization_category?: float|null,
+ *     '3_year_earnings_growth'?: float|null,
+ *     '3_year_earnings_growths_category'?: float|null,
  * }
  */
 readonly class MutualFundValuationMetrics
