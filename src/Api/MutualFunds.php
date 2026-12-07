@@ -15,6 +15,7 @@ use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundRisk;
 use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundSummary;
 use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundSustainability;
 use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundTypeList;
+use MarekSkopal\TwelveData\Enum\FormatEnum;
 use MarekSkopal\TwelveData\Utils\Guard;
 
 readonly class MutualFunds extends TwelveDataApi
@@ -33,6 +34,9 @@ readonly class MutualFunds extends TwelveDataApi
         ?int $riskRating = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?FormatEnum $format = null,
+        ?string $delimiter = null,
+        ?int $dp = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/mutual_funds/list',
@@ -49,6 +53,9 @@ readonly class MutualFunds extends TwelveDataApi
                 'risk_rating' => $riskRating,
                 'page' => $page !== null ? (string) $page : null,
                 'outputsize' => $outputsize,
+                'format' => $format?->value,
+                'delimiter' => $delimiter,
+                'dp' => $dp,
             ],
             responseFactory: MutualFundList::fromJson(...),
         );
@@ -67,6 +74,9 @@ readonly class MutualFunds extends TwelveDataApi
         ?int $riskRating = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?FormatEnum $format = null,
+        ?string $delimiter = null,
+        ?int $dp = null,
     ): MutualFundList {
         return $this->listRequest(
             $symbol,
@@ -81,6 +91,9 @@ readonly class MutualFunds extends TwelveDataApi
             $riskRating,
             $page,
             $outputsize,
+            $format,
+            $delimiter,
+            $dp,
         )->execute($this->client);
     }
 

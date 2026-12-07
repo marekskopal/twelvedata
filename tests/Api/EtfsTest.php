@@ -27,6 +27,7 @@ use MarekSkopal\TwelveData\Dto\Etfs\EtfTrailingReturn;
 use MarekSkopal\TwelveData\Dto\Etfs\EtfTypeList;
 use MarekSkopal\TwelveData\Dto\Etfs\EtfValuationMetrics;
 use MarekSkopal\TwelveData\Dto\Etfs\EtfVolatilityMeasure;
+use MarekSkopal\TwelveData\Enum\FormatEnum;
 use MarekSkopal\TwelveData\Tests\Fixtures\Client\ClientFixture;
 use MarekSkopal\TwelveData\Utils\Guard;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -61,12 +62,17 @@ final class EtfsTest extends TestCase
 {
     public function testList(): void
     {
-        $etfs = new Etfs(ClientFixture::createWithResponse('etfs_list.json'));
+        $client = ClientFixture::createWithResponse('etfs_list.json');
+        $etfs = new Etfs($client);
 
         self::assertInstanceOf(
             EtfList::class,
-            $etfs->list(),
+            $etfs->list(format: FormatEnum::JSON, delimiter: ';', dp: 4),
         );
+        self::assertSame('/etfs/list', $client->getLastPath());
+        self::assertSame('JSON', $client->getLastQueryParams()['format']);
+        self::assertSame(';', $client->getLastQueryParams()['delimiter']);
+        self::assertSame(4, $client->getLastQueryParams()['dp']);
     }
 
     public function testAllData(): void

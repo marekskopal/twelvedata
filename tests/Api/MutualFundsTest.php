@@ -37,6 +37,7 @@ use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundTrailingReturn;
 use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundTypeList;
 use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundValuationMetrics;
 use MarekSkopal\TwelveData\Dto\MutualFunds\MutualFundVolatilityMeasure;
+use MarekSkopal\TwelveData\Enum\FormatEnum;
 use MarekSkopal\TwelveData\Tests\Fixtures\Client\ClientFixture;
 use MarekSkopal\TwelveData\Utils\Guard;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -81,12 +82,17 @@ final class MutualFundsTest extends TestCase
 {
     public function testList(): void
     {
-        $mutualFunds = new MutualFunds(ClientFixture::createWithResponse('mutual_funds_list.json'));
+        $client = ClientFixture::createWithResponse('mutual_funds_list.json');
+        $mutualFunds = new MutualFunds($client);
 
         self::assertInstanceOf(
             MutualFundList::class,
-            $mutualFunds->list(),
+            $mutualFunds->list(format: FormatEnum::JSON, delimiter: ';', dp: 4),
         );
+        self::assertSame('/mutual_funds/list', $client->getLastPath());
+        self::assertSame('JSON', $client->getLastQueryParams()['format']);
+        self::assertSame(';', $client->getLastQueryParams()['delimiter']);
+        self::assertSame(4, $client->getLastQueryParams()['dp']);
     }
 
     public function testAllData(): void

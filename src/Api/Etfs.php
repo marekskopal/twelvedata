@@ -12,6 +12,7 @@ use MarekSkopal\TwelveData\Dto\Etfs\EtfPerformance;
 use MarekSkopal\TwelveData\Dto\Etfs\EtfRisk;
 use MarekSkopal\TwelveData\Dto\Etfs\EtfSummary;
 use MarekSkopal\TwelveData\Dto\Etfs\EtfTypeList;
+use MarekSkopal\TwelveData\Enum\FormatEnum;
 use MarekSkopal\TwelveData\Utils\Guard;
 
 readonly class Etfs extends TwelveDataApi
@@ -28,6 +29,9 @@ readonly class Etfs extends TwelveDataApi
         ?string $fundType = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?FormatEnum $format = null,
+        ?string $delimiter = null,
+        ?int $dp = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/etfs/list',
@@ -42,6 +46,9 @@ readonly class Etfs extends TwelveDataApi
                 'fund_type' => $fundType,
                 'page' => $page !== null ? (string) $page : null,
                 'outputsize' => $outputsize,
+                'format' => $format?->value,
+                'delimiter' => $delimiter,
+                'dp' => $dp,
             ],
             responseFactory: EtfList::fromJson(...),
         );
@@ -58,10 +65,25 @@ readonly class Etfs extends TwelveDataApi
         ?string $fundType = null,
         ?int $page = null,
         ?int $outputsize = null,
+        ?FormatEnum $format = null,
+        ?string $delimiter = null,
+        ?int $dp = null,
     ): EtfList {
-        return $this->listRequest($symbol, $figi, $isin, $cusip, $cik, $country, $fundFamily, $fundType, $page, $outputsize)->execute(
-            $this->client,
-        );
+        return $this->listRequest(
+            $symbol,
+            $figi,
+            $isin,
+            $cusip,
+            $cik,
+            $country,
+            $fundFamily,
+            $fundType,
+            $page,
+            $outputsize,
+            $format,
+            $delimiter,
+            $dp,
+        )->execute($this->client);
     }
 
     /** @return BatchableRequest<EtfAllData> */
