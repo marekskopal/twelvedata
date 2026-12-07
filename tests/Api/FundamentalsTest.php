@@ -274,12 +274,16 @@ final class FundamentalsTest extends TestCase
 
     public function testEarnings(): void
     {
-        $fundamentals = new Fundamentals(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('earnings.json');
+        $fundamentals = new Fundamentals($client);
 
         self::assertInstanceOf(
             Earnings::class,
-            $fundamentals->earnings('AAPL'),
+            $fundamentals->earnings('AAPL', outputSize: '2'),
         );
+        self::assertSame('/earnings', $client->getLastPath());
+        self::assertSame('2', $client->getLastQueryParams()['outputsize']);
+        self::assertArrayNotHasKey('outputSize', $client->getLastQueryParams());
     }
 
     public function testEarningsCalendar(): void

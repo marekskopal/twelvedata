@@ -333,7 +333,7 @@ readonly class Fundamentals extends TwelveDataApi
                 'country' => $country,
                 'type' => $type?->value,
                 'period' => $period?->value,
-                'outputSize' => $outputSize,
+                'outputsize' => $outputSize,
                 'format' => $format?->value,
                 'delimiter' => $delimiter,
                 'dp' => $dp,
