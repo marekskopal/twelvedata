@@ -21,6 +21,7 @@ use MarekSkopal\TwelveData\Api\Regulatory;
 use MarekSkopal\TwelveData\Api\TechnicalIndicators;
 use MarekSkopal\TwelveData\Client\Client;
 use MarekSkopal\TwelveData\Config\Config;
+use MarekSkopal\TwelveData\Utils\BatchUtils;
 use MarekSkopal\TwelveData\WebSocket\WebSocketClientInterface;
 use const JSON_THROW_ON_ERROR;
 
@@ -133,10 +134,7 @@ readonly class TwelveData
             $body[$key] = $request->getUrl();
         }
 
-        $response = $this->client->post(
-            path: '/',
-            body: json_encode($body, JSON_THROW_ON_ERROR),
-        );
+        $response = $this->client->post(path: BatchUtils::Path, body: BatchUtils::encodeRequests($body));
 
         return BatchResponse::fromJson($requests, $response);
     }

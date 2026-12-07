@@ -11,7 +11,7 @@ use MarekSkopal\TwelveData\Dto\CoreData\TimeSeries;
 use MarekSkopal\TwelveData\Dto\Currencies\CurrencyConversion;
 use MarekSkopal\TwelveData\Dto\Currencies\ExchangeRate;
 use MarekSkopal\TwelveData\Exception\BadRequestException;
-use const JSON_THROW_ON_ERROR;
+use MarekSkopal\TwelveData\Utils\BatchUtils;
 
 readonly class BatchMultiResponse
 {
@@ -22,15 +22,7 @@ readonly class BatchMultiResponse
 
     public static function fromJson(string $json): self
     {
-        /** @var array<string, array<string, string|int|float|bool|null>> $responseContents */
-        $responseContents = json_decode($json, associative: true);
-
-        $rawItems = [];
-        foreach ($responseContents as $key => $value) {
-            $rawItems[$key] = json_encode($value, JSON_THROW_ON_ERROR);
-        }
-
-        return new self(rawItems: $rawItems);
+        return new self(rawItems: BatchUtils::decodeResponse($json));
     }
 
     public function isError(string $name): bool
