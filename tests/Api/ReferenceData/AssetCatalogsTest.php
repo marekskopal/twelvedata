@@ -81,12 +81,17 @@ final class AssetCatalogsTest extends TestCase
 {
     public function testStocks(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('stocks.json');
+        $referenceData = new AssetCatalogs($client);
 
-        self::assertInstanceOf(
-            Stocks::class,
-            $referenceData->stocks('AAPL'),
-        );
+        $stocks = $referenceData->stocks('AAPL', cik: '0000320193', page: 2, outputsize: 10);
+
+        self::assertCount(12, $stocks->data);
+        self::assertSame(12, $stocks->count);
+        self::assertSame('/stocks', $client->getLastPath());
+        self::assertSame('0000320193', $client->getLastQueryParams()['cik']);
+        self::assertSame(2, $client->getLastQueryParams()['page']);
+        self::assertSame(10, $client->getLastQueryParams()['outputsize']);
     }
 
     public function testForexPairs(): void

@@ -34,6 +34,9 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $delimiter = null,
         ?bool $showPlan = null,
         ?bool $includeDelisted = null,
+        ?string $cik = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/stocks',
@@ -50,6 +53,9 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'delimiter' => $delimiter,
                 'show_plan' => QueryParamsUtils::booleanAsString($showPlan),
                 'include_delisted' => QueryParamsUtils::booleanAsString($includeDelisted),
+                'cik' => $cik,
+                'page' => $page,
+                'outputsize' => $outputsize,
             ],
             responseFactory: Stocks::fromJson(...),
         );
@@ -68,6 +74,9 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $delimiter = null,
         ?bool $showPlan = null,
         ?bool $includeDelisted = null,
+        ?string $cik = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): Stocks {
         return $this->stocksRequest(
             $symbol,
@@ -82,6 +91,9 @@ readonly class AssetCatalogs extends TwelveDataApi
             $delimiter,
             $showPlan,
             $includeDelisted,
+            $cik,
+            $page,
+            $outputsize,
         )->execute($this->client);
     }
 
