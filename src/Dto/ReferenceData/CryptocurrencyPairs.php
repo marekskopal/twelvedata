@@ -8,13 +8,14 @@ namespace MarekSkopal\TwelveData\Dto\ReferenceData;
  * @phpstan-import-type CryptocurrencyPairsDataType from CryptocurrencyPairsData
  * @phpstan-type CryptocurrencyPairsType array{
  *     data: list<CryptocurrencyPairsDataType>,
+ *     count?: int,
  *     status: string,
  * }
  */
 readonly class CryptocurrencyPairs
 {
     /** @param list<CryptocurrencyPairsData> $data */
-    public function __construct(public array $data, public string $status,)
+    public function __construct(public array $data, public string $status, public ?int $count = null)
     {
     }
 
@@ -32,6 +33,7 @@ readonly class CryptocurrencyPairs
         return new self(
             data: array_map(fn (array $item): CryptocurrencyPairsData => CryptocurrencyPairsData::fromArray($item), $data['data']),
             status: $data['status'],
+            count: $data['count'] ?? null,
         );
     }
 }

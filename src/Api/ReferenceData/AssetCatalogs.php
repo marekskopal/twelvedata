@@ -104,6 +104,8 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $currencyQuote = null,
         ?FormatEnum $format = null,
         ?string $delimiter = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/forex_pairs',
@@ -113,6 +115,8 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'currency_quote' => $currencyQuote,
                 'format' => $format?->value,
                 'delimiter' => $delimiter,
+                'page' => $page,
+                'outputsize' => $outputsize,
             ],
             responseFactory: ForexPairs::fromJson(...),
         );
@@ -124,8 +128,18 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $currencyQuote = null,
         ?FormatEnum $format = null,
         ?string $delimiter = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): ForexPairs {
-        return $this->forexPairsRequest($symbol, $currencyBase, $currencyQuote, $format, $delimiter)->execute($this->client);
+        return $this->forexPairsRequest(
+            $symbol,
+            $currencyBase,
+            $currencyQuote,
+            $format,
+            $delimiter,
+            $page,
+            $outputsize,
+        )->execute($this->client);
     }
 
     /** @return BatchableRequest<CryptocurrencyPairs> */
@@ -136,6 +150,8 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $currencyQuote = null,
         ?FormatEnum $format = null,
         ?string $delimiter = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/cryptocurrencies',
@@ -146,6 +162,8 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'currency_quote' => $currencyQuote,
                 'format' => $format?->value,
                 'delimiter' => $delimiter,
+                'page' => $page,
+                'outputsize' => $outputsize,
             ],
             responseFactory: CryptocurrencyPairs::fromJson(...),
         );
@@ -158,10 +176,19 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $currencyQuote = null,
         ?FormatEnum $format = null,
         ?string $delimiter = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): CryptocurrencyPairs {
-        return $this->cryptocurrencyPairsRequest($symbol, $exchange, $currencyBase, $currencyQuote, $format, $delimiter)->execute(
-            $this->client,
-        );
+        return $this->cryptocurrencyPairsRequest(
+            $symbol,
+            $exchange,
+            $currencyBase,
+            $currencyQuote,
+            $format,
+            $delimiter,
+            $page,
+            $outputsize,
+        )->execute($this->client);
     }
 
     /** @return BatchableRequest<Etfs> */
@@ -411,6 +438,8 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $category = null,
         ?FormatEnum $format = null,
         ?string $delimiter = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): BatchableRequest {
         return new BatchableRequest(
             path: '/commodities',
@@ -419,6 +448,8 @@ readonly class AssetCatalogs extends TwelveDataApi
                 'category' => $category,
                 'format' => $format?->value,
                 'delimiter' => $delimiter,
+                'page' => $page,
+                'outputsize' => $outputsize,
             ],
             responseFactory: Commodities::fromJson(...),
         );
@@ -429,7 +460,9 @@ readonly class AssetCatalogs extends TwelveDataApi
         ?string $category = null,
         ?FormatEnum $format = null,
         ?string $delimiter = null,
+        ?int $page = null,
+        ?int $outputsize = null,
     ): Commodities {
-        return $this->commoditiesRequest($symbol, $category, $format, $delimiter)->execute($this->client);
+        return $this->commoditiesRequest($symbol, $category, $format, $delimiter, $page, $outputsize)->execute($this->client);
     }
 }

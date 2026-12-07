@@ -1,0 +1,16 @@
+{
+    "data": [
+        {
+            "symbol": "BTC/USD",
+            "available_exchanges": [
+                "Binance",
+                "Bitfinex",
+                "Coinbase Pro"
+            ],
+            "currency_base": "Bitcoin",
+            "currency_quote": "US Dollar"
+        }
+    ],
+    "count": 1,
+    "status": "ok"
+}

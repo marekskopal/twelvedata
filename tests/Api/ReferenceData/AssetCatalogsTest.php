@@ -98,22 +98,30 @@ final class AssetCatalogsTest extends TestCase
 
     public function testForexPairs(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('forex_pairs.json');
+        $referenceData = new AssetCatalogs($client);
 
-        self::assertInstanceOf(
-            ForexPairs::class,
-            $referenceData->forexPairs('EUR/USD'),
-        );
+        $response = $referenceData->forexPairs('EUR/USD', page: 1, outputsize: 2);
+
+        self::assertCount(1, $response->data);
+        self::assertSame(1, $response->count);
+        self::assertSame('/forex_pairs', $client->getLastPath());
+        self::assertSame(1, $client->getLastQueryParams()['page']);
+        self::assertSame(2, $client->getLastQueryParams()['outputsize']);
     }
 
     public function testCryptocurrencyPairs(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('cryptocurrency_pairs.json');
+        $referenceData = new AssetCatalogs($client);
 
-        self::assertInstanceOf(
-            CryptocurrencyPairs::class,
-            $referenceData->cryptocurrencyPairs('BTC/USD'),
-        );
+        $response = $referenceData->cryptocurrencyPairs('BTC/USD', page: 1, outputsize: 2);
+
+        self::assertCount(1, $response->data);
+        self::assertSame(1, $response->count);
+        self::assertSame('/cryptocurrencies', $client->getLastPath());
+        self::assertSame(1, $client->getLastQueryParams()['page']);
+        self::assertSame(2, $client->getLastQueryParams()['outputsize']);
     }
 
     public function testEtfs(): void
@@ -172,11 +180,15 @@ final class AssetCatalogsTest extends TestCase
 
     public function testCommodities(): void
     {
-        $referenceData = new AssetCatalogs(ClientFixture::createDemo());
+        $client = ClientFixture::createWithResponse('commodities.json');
+        $referenceData = new AssetCatalogs($client);
 
-        self::assertInstanceOf(
-            Commodities::class,
-            $referenceData->commodities(),
-        );
+        $response = $referenceData->commodities(page: 1, outputsize: 2);
+
+        self::assertCount(2, $response->data);
+        self::assertSame(32, $response->count);
+        self::assertSame('/commodities', $client->getLastPath());
+        self::assertSame(1, $client->getLastQueryParams()['page']);
+        self::assertSame(2, $client->getLastQueryParams()['outputsize']);
     }
 }

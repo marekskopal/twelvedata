@@ -1,0 +1,12 @@
+{
+    "data": [
+        {
+            "symbol": "EUR/USD",
+            "currency_group": "Major",
+            "currency_base": "Euro",
+            "currency_quote": "US Dollar"
+        }
+    ],
+    "count": 1,
+    "status": "ok"
+}
